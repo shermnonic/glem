@@ -6,10 +6,9 @@
 #include <emscripten.h>
 #endif
 
-constexpr int WINDOW_WIDTH=512;
-constexpr int WINDOW_HEIGHT=512;
-
 SDL_Renderer* renderer = nullptr;
+int screenWidth = 512;
+int screenHeight = 512;
 float posX = 0;
 float posY = 0;
 constexpr int BOX_SIZE = 23;
@@ -29,7 +28,13 @@ void main_loop_tick()
         {
             emscripten_cancel_main_loop();
             return;
-        } 
+        }
+        else if(event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_RESIZED)
+        {
+            screenWidth = event.window.data1;
+            screenHeight =  event.window.data2;
+            std::println("Screen resized to {} x {}", screenWidth, screenHeight);
+        }
         else if (event.type == SDL_MOUSEMOTION)
         {
             if (event.motion.state & SDL_BUTTON_LMASK) {
@@ -75,9 +80,9 @@ int main(int argc, char** argv)
         "glem",
         SDL_WINDOWPOS_CENTERED,
         SDL_WINDOWPOS_CENTERED,
-        WINDOW_WIDTH,
-        WINDOW_HEIGHT,
-        SDL_WINDOW_SHOWN
+        screenWidth,
+        screenHeight,
+        SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE
     );
 
     if (!window) 
