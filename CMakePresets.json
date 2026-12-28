@@ -1,0 +1,56 @@
+{
+    "version": 4,
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "binaryDir": "${sourceDir}/build/${presetName}"
+        },
+        {
+            "name": "desktop",
+            "inherits": "base"
+        },
+        {
+            "name": "ninja",
+            "hidden": true,
+            "generator": "Ninja Multi-Config"
+        },
+        {
+            "name": "ninja-gcc",
+            "inherits": [
+                "desktop",
+                "ninja"
+            ],
+            "environment": {
+                "CXX": "g++"
+            }
+        },
+        {
+            "name": "wasm",
+            "inherits": "base",
+            "toolchainFile": "$env{EMSDK}/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake"
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "desktop-debug",
+            "configurePreset": "ninja-gcc",
+            "configuration": "Debug"
+        },
+        {
+            "name": "desktop-release",
+            "configurePreset": "ninja-gcc",
+            "configuration": "Release"
+        },
+        {
+            "name": "wasm-debug",
+            "configurePreset": "wasm",
+            "configuration": "Debug"
+        },
+        {
+            "name": "wasm-release",
+            "configurePreset": "wasm",
+            "configuration": "Release"
+        }
+    ]
+}
