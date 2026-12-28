@@ -6,6 +6,6 @@
 
 int main(int argc, char** argv)
 {
-    std::cout << "Hello, foobar!" << std::endl;
+    std::cout << "Hello! Now with with SDL2 dependency." << std::endl;
     return 0;
 }
