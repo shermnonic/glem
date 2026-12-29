@@ -18,4 +18,18 @@ if (EMSCRIPTEN)
         -sALLOW_MEMORY_GROWTH
         "SHELL:--shell-file ${CMAKE_SOURCE_DIR}/glem-template.html"
     )
+
+    # It seems there is no automated way to collect all relevant files yet, so we have to manually specify them here.
+    # (Note that the main target is installable via the install(TARGETS ...) command, but not the *.js and *.wasm files.)
+    install(
+        FILES 
+            ${CMAKE_BINARY_DIR}/glem.html 
+            ${CMAKE_BINARY_DIR}/glem.js 
+            ${CMAKE_BINARY_DIR}/glem.wasm 
+        TYPE 
+            BIN
+    )
+else()
+    install(TARGETS glem)
 endif()
+

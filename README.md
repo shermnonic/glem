@@ -25,6 +25,10 @@ Preview result, locally served
 
     emrun build/wasm/glem.html
 
+Copy distributable files to `dist/web/bin`:
+
+    cmake --install ./build/wasm --prefix dist/web
+
 ## Build for desktop
 
 Ensure that vcpkg is available and `VCPKG_ROOT` set.
@@ -37,3 +41,7 @@ Configure and build via cmake, e.g. for release configuration:
 Run in terminal
 
     ./build/desktop-ninja-gcc/Release/glem
+
+Copy binary to `dist/desktop`:
+
+    cmake --install ./build/desktop-ninja-gcc --config Release --prefix dist/desktop
