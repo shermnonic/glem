@@ -1,0 +1,6 @@
+{
+  "name": "glem",
+  "dependencies": [
+    "sdl2"
+  ]
+}

@@ -1,8 +1,12 @@
 # glem
 
-Build a C++ SDL2 app for web via webassembly and emscripten or Linux desktop via ninja and gcc.
+Build a C++ SDL2 app for web via webassembly and emscripten or desktop (with ninja/gcc presets for now).
+
+Project dependencies are managed via vcpkg in manifest mode.
 
 ## Build for web
+
+Ensure that vcpkg is available and `VCPKG_ROOT` set.
 
 Ensure emscripten is available and `EMROOT` set, e.g.:
 
@@ -23,7 +27,7 @@ Preview result, locally served
 
 ## Build for desktop
 
-Ensure that SDL2 is available.
+Ensure that vcpkg is available and `VCPKG_ROOT` set.
 
 Configure and build via cmake
 
