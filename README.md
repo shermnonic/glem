@@ -29,11 +29,11 @@ Preview result, locally served
 
 Ensure that vcpkg is available and `VCPKG_ROOT` set.
 
-Configure and build via cmake
+Configure and build via cmake, e.g. for release configuration:
 
-    cmake --preset ninja-gcc
-    cmake --build --preset desktop-release
+    cmake --preset desktop-ninja-gcc
+    cmake --build --preset desktop-ninja-gcc-release
 
 Run in terminal
 
-    ./build/ninja-gcc/Release/glem
+    ./build/desktop-ninja-gcc/Release/glem

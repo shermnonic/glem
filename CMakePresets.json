@@ -15,15 +15,10 @@
             "inherits": "base"
         },
         {
-            "name": "ninja",
-            "hidden": true,
-            "generator": "Ninja Multi-Config"
-        },
-        {
-            "name": "ninja-gcc",
+            "name": "desktop-ninja-gcc",
+            "generator": "Ninja Multi-Config",
             "inherits": [
-                "desktop",
-                "ninja"
+                "desktop"
             ],
             "environment": {
                 "CXX": "g++"
@@ -40,22 +35,17 @@
     ],
     "buildPresets": [
         {
-            "name": "desktop-debug",
-            "configurePreset": "ninja-gcc",
+            "name": "desktop-ninja-gcc-debug",
+            "configurePreset": "desktop-ninja-gcc",
             "configuration": "Debug"
         },
         {
-            "name": "desktop-release",
-            "configurePreset": "ninja-gcc",
+            "name": "desktop-ninja-gcc-release",
+            "configurePreset": "desktop-ninja-gcc",
             "configuration": "Release"
         },
         {
-            "name": "wasm-debug",
-            "configurePreset": "wasm",
-            "configuration": "Debug"
-        },
-        {
-            "name": "wasm-release",
+            "name": "wasm",
             "configurePreset": "wasm",
             "configuration": "Release"
         }
