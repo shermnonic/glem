@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <print>
 
 #include <SDL2/SDL.h>
@@ -26,7 +27,11 @@ void main_loop_tick()
     {
         if (event.type == SDL_QUIT)
         {
+#ifdef __EMSCRIPTEN__
             emscripten_cancel_main_loop();
+#else
+            std::exit(0);
+#endif
             return;
         }
         else if (event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_RESIZED)
@@ -70,7 +75,7 @@ int main(int argc, char **argv)
     if (SDL_Init(SDL_INIT_VIDEO) != 0)
     {
         std::println("SDL_Init Error: {}", SDL_GetError());
-        return 1;
+        return EXIT_FAILURE;
     }
 
     SDL_Window *window =
@@ -81,7 +86,7 @@ int main(int argc, char **argv)
     {
         std::println("SDL_CreateWindow Error: {}", SDL_GetError());
         SDL_Quit();
-        return 1;
+        return EXIT_FAILURE;
     }
 
     renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
@@ -91,13 +96,20 @@ int main(int argc, char **argv)
         std::println("SDL_CreateRenderer Error: {}", SDL_GetError());
         SDL_DestroyWindow(window);
         SDL_Quit();
-        return 1;
+        return EXIT_FAILURE;
     }
 
     std::println("Starting main render loop...");
 
+#ifdef __EMSCRIPTEN__
     // Hand execution to browser event loop
     emscripten_set_main_loop(main_loop_tick, 0, 1);
+#else
+    while(true)
+    {
+        main_loop_tick();
+    }
+#endif
 
-    return 0;
+    return EXIT_SUCCESS;
 }
