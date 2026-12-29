@@ -13,12 +13,12 @@ target_link_libraries(glem SDL2::SDL2)
 if (EMSCRIPTEN)
     set_target_properties(glem PROPERTIES SUFFIX ".html")  # or ".wasm" for standalone
 
-    #set_target_properties(glem PROPERTIES COMPILE_FLAGS "-Os -s SIDE_MODULE=1 ")
-    #set_target_properties(glem PROPERTIES LINK_FLAGS    "-Os -s WASM=1 -s SIDE_MODULE=1 -s STANDALONE_WASM --no-entry")
+    target_link_options(glem PRIVATE 
+        -sALLOW_MEMORY_GROWTH
+        "SHELL:--shell-file ${CMAKE_SOURCE_DIR}/glem-template.html"
+    )
 
     #target_sources(glem PRIVATE platform_web.cpp)
-
-    target_link_options(glem PRIVATE -sALLOW_MEMORY_GROWTH)
 else()
     #target_sources(glem PRIVATE platform_desktop.cpp)
 endif()

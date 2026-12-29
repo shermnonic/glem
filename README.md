@@ -14,6 +14,7 @@ Ensure dependencies are available for wasm build, e.g.:
 
 Build via cmake
 
+    cmake --preset wasm
     cmake --build --preset wasm-release
 
 Preview result, locally served
