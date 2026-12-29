@@ -4,7 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
   <title>glem</title>
+
   <style>
     body {
       text-align: center;
@@ -12,37 +14,35 @@
       padding: 0;
     }
 
-    /* the canvas *must not* have any border or padding, or mouse coords will be wrong */
     canvas {
       width: 80vw;
       height: 80vh;
+      /* the canvas *must not* have any border or padding, or mouse coords will be wrong */
       border: 0px none;
       background-color: black;
+    }
+
+    #status {
+      height: 1.5em;
     }
   </style>
 </head>
 
 <body>
   <!--  HTML and emscripten launch script adopted from https://www.cosmiclearn.com/wasm/emscripten-sdl-opengl.php -->
+  <!--  For an even more minimal template see here: https://github.com/TohveliDev/Emscripten-HTML-Template/blob/main/template.html -->
   <h1>glem</h1>
-  <div id="status">Loading WebAssembly binary...</div>
+  <div id="status">This page requires JavaScript and WebGL.</div>
   <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex=-1></canvas>
   <script>
     const canvas = document.getElementById('canvas');
     const status = document.getElementById('status');
 
-    // As a default initial behavior, pop up an alert when webgl context is lost. To make your
-    // application robust, you may want to override this behavior before shipping!
-    // See http://www.khronos.org/registry/webgl/specs/latest/1.0/#5.15.2
-    canvas.addEventListener('webglcontextlost', (e) => {
-      alert('WebGL context lost. You will need to reload the page.');
-      e.preventDefault();
-    }, false);
-
     function setStatus(text) {
-      console.log("[status:] " + text); 
+      console.log("[status:] " + text);
       status.textContent = text;
     }
+    setStatus('Loading WebAssembly binary...');
 
     var Module = {
       print(...args) { console.log(...args); },
@@ -51,17 +51,28 @@
       totalDependencies: 0,
       monitorRunDependencies(left) {
         this.totalDependencies = Math.max(this.totalDependencies, left);
-        setStatus(left ? 'Preparing... (' + (this.totalDependencies - left) + '/' + this.totalDependencies + ')' : 'All downloads complete.');
+        setStatus(left
+          ? 'Preparing... (' + (this.totalDependencies - left + 1) + '/' + this.totalDependencies + ')'
+          : 'All downloads complete.');
       }
     };
 
-    setStatus('Downloading...');
+    // As a default initial behavior, pop up an alert when webgl context is lost. To make your
+    // application robust, you may want to override this behavior before shipping!
+    // See http://www.khronos.org/registry/webgl/specs/latest/1.0/#5.15.2
+    canvas.addEventListener('webglcontextlost', (e) => {
+      setStatus('WebGL context lost. You will need to reload the page.');
+      e.preventDefault();
+    }, false);
+
     window.onerror = (event) => {
-      // TODO: do not warn on ok events like simulating an infinite loop or exitStatus
       setStatus('Exception thrown, see JavaScript console');
     };
   </script>
+
+  <!-- Emscripten will automatically inject code here. -->
   {{{ SCRIPT }}}
+
 </body>
 
 </html>
