@@ -7,6 +7,13 @@ find_package(SDL2 CONFIG REQUIRED)
 add_definitions(-std=c++23)
 set(CMAKE_CXX_STANDARD 23)
 
+if (MSVC)
+    add_compile_options(/W4)
+else()
+    # additional warnings
+    add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
 add_executable(glem)
 target_sources(glem PRIVATE main.cpp)
 target_link_libraries(glem SDL2::SDL2)

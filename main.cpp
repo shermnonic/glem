@@ -18,8 +18,8 @@ void main_loop_tick()
 {
     // SDL main loop code adapted from https://www.cosmiclearn.com/wasm/emscripten-sdl-opengl.php
     SDL_Event event;
-    auto currentTicks = SDL_GetTicks();
-
+    
+    // auto currentTicks = SDL_GetTicks();
     // float deltaTime = (currentTicks - lastTicks) / 1000.0f;
 
     // 1. Process standard SDL2 Input Events
@@ -67,7 +67,7 @@ void main_loop_tick()
     SDL_RenderPresent(renderer);
 }
 
-int main(int argc, char **argv)
+int main(int argc [[maybe_unused]], char **argv [[maybe_unused]])
 {
     // SDL initialization code adapted from
     // https://www.cosmiclearn.com/wasm/emscripten-sdl-opengl.php
